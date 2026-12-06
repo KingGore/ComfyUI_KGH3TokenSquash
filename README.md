@@ -92,6 +92,15 @@ Codec pruning runs on the CPU while decoding the reference; masks are cached per
 - **Use one model hook.** If another token-pruning plugin is installed too, connect only one model-side node to a given model.
 - **Multi Guide / Audio Latent Lock** work in any order: keyframes are appended to the conditioning, and masks survive those edits.
 - **First run cost:** references are decoded again and x264 runs (seconds for a 15 s 768p clip). This is cached; it is much smaller than the sampling savings.
+- **No core changes.** The plugin does not edit weights or ComfyUI files; the model side only adds a wrapper to a cloned MODEL.
+
+## Tests
+
+```bash
+COMFYUI_DIR=/path/to/ComfyUI python tests/test_token_squash.py
+```
+
+Pure CPU, no GPU and no running server required. Covers mask/layout row counts, preserved rotary positions, conditional-row narrowing, checkpoint round-trip and the inert pass-through path.
 
 ## Credits
 
