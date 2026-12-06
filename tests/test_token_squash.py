@@ -17,6 +17,13 @@ for p in (comfy_root, os.path.join(comfy_root, "custom_nodes"), plugin_parent):
 
 import torch
 
+# These tests are CPU-only; keep ComfyUI's model_management from querying a busy GPU.
+try:
+    import comfy.cli_args
+    comfy.cli_args.args.cpu = True
+except Exception:
+    pass
+
 import comfy.patcher_extension
 import node_helpers
 from comfy.ldm.minimax.model import PackedLayout
