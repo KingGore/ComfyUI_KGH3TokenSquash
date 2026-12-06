@@ -1,0 +1,11 @@
+[project]
+name = "comfyui-kg-h3-token-squash"
+version = "1.0.0"
+description = "H.264 codec token pruning for MiniMax H3 reference media in ComfyUI"
+authors = [{ name = "KingGore" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.comfy]
+PublisherId = "kinggore"
+DisplayName = "ComfyUI_KGH3TokenSquash"

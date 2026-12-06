@@ -1,0 +1,35 @@
+ComfyUI_KGH3TokenSquash
+Copyright (C) 2026 KingGore
+
+H.264 codec token pruning for MiniMax H3 reference media in ComfyUI.
+
+This plugin adapts the codec-pruning component of CodecOPSD:
+
+    CodecOPSD — On-Policy Codec Distillation for Efficient All-in-One Video Generation
+    Authors: Boyang Wang, Kevin Blackburn-Matzen, Oindrila Saha, Matheus Gadelha, Zezhou Cheng
+    Paper:   https://arxiv.org/abs/2611.31184
+    Code:    https://github.com/Kiteretsu77/CodecOPSD
+    Copyright (c) 2026 The CodecOPSD Authors. All rights reserved.
+
+The following parts are copied or adapted from that project:
+
+- kg_codecopsd/codec_pruning/ and kg_codecopsd/configs/ are unchanged copies of
+  src/codecopsd/codec_pruning and src/codecopsd/configs from CodecOPSD.
+- nodes/token_squash.py contains a ComfyUI adaptation of the DropWrapper and
+  pruned_layout logic from CodecOPSD's ComfyUI integration (comfyui/patch.py).
+- requirements.txt installs codecopsd-codec, the prebuilt patched FFmpeg 5.1 H.264
+  reader released by the CodecOPSD authors.
+
+CodecOPSD is distributed under a research license. The full license text is kept in
+kg_codecopsd/LICENSE_CodecOPSD.txt. Research use is free; commercial use of the
+codec-pruning code or of the bundled reader requires a separate license from the
+CodecOPSD authors.
+
+This plugin does not use the CodecOPSD LoRA. It is an independent adaptation and is
+not affiliated with or endorsed by the CodecOPSD authors.
+
+Third-party components keep their own licenses:
+
+- FFmpeg / x264, as shipped by imageio-ffmpeg, used to encode the reference.
+- codecopsd-codec, the prebuilt H.264 reader from the CodecOPSD GitHub release.
+- ComfyUI, whose model, conditioning and packed-layout APIs this plugin builds on.
